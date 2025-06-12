@@ -1,0 +1,363 @@
+// CSS variables moved to globals.css
+
+.githubContributions {
+  background: var(--background-light);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+    pointer-events: none;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+
+  h3 {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+      content: '📊';
+      font-size: 1.2em;
+    }
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .githubLink {
+    font-size: var(--text-xs);
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    
+    &::before {
+      content: '@';
+      opacity: 0.7;
+    }
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  background: rgba(var(--brand-rgb), 0.05);
+  border: 1px solid rgba(var(--brand-rgb), 0.2);
+  border-radius: 8px;
+  padding: 1.2rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(var(--brand-rgb), 0.1);
+    border-color: var(--brand);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(var(--brand-rgb), 0.2);
+  }
+}
+
+.statNumber {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 0.3rem;
+  
+  @media (max-width: 480px) {
+    font-size: 1.5rem;
+  }
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: rgba(var(--text-rgb), 0.7);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  
+  p {
+    color: rgba(var(--text-rgb), 0.7);
+    font-size: var(--text-sm);
+  }
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(var(--brand-rgb), 0.2);
+  border-top: 3px solid var(--brand);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.contributionGraph {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.monthLabels {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(53, 1fr);
+  gap: 2px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.monthLabel {
+  font-size: 0.75rem;
+  color: rgba(var(--text-rgb), 0.6);
+  text-align: left;
+  font-weight: 500;
+  position: relative;
+  
+  /* Ensure proper alignment with weeks */
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+.dayLabels {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: 8px;
+}
+
+.dayLabel {
+  font-size: 0.75rem;
+  color: rgba(var(--text-rgb), 0.6);
+  height: 12px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.contributionGrid {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  gap: 2px;
+  position: relative;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contributionDay {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  &:hover {
+    transform: scale(1.2);
+    border-color: var(--brand);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  }
+
+  &.snakeAnimation {
+    animation: snakeGlow 0.5s ease-in-out forwards;
+  }
+}
+
+@keyframes snakeGlow {
+  0% {
+    box-shadow: none;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--brand), 0 0 20px var(--brand);
+    transform: scale(1.3);
+  }
+  100% {
+    box-shadow: none;
+    transform: scale(1);
+  }
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.legendText {
+  font-size: 0.75rem;
+  color: rgba(var(--text-rgb), 0.6);
+  margin: 0 8px;
+  font-weight: 500;
+}
+
+.legendSquare {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.snakePath {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+
+  &.active {
+    opacity: 1;
+  }
+}
+
+.snakeSvg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .githubContributions {
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .stats {
+      align-items: flex-start;
+    }
+  }
+
+  .contributionGraph {
+    padding: 0.5rem;
+    gap: 6px;
+  }
+
+  .contributionDay {
+    width: 10px;
+    height: 10px;
+  }
+
+  .legendSquare {
+    width: 10px;
+    height: 10px;
+  }
+
+  .monthLabel, 
+  .dayLabel, 
+  .legendText {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contributionDay {
+    width: 8px;
+    height: 8px;
+  }
+
+  .legendSquare {
+    width: 8px;
+    height: 8px;
+  }
+
+  .week {
+    gap: 1px;
+  }
+
+  .contributionGrid {
+    gap: 1px;
+  }
+}

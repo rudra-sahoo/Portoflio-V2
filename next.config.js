@@ -4,10 +4,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Remove output configuration and add font configuration
-  experimental: {
-    appDir: true,
-  }
+  // Remove deprecated experimental.appDir
 };
 
 module.exports = nextConfig;

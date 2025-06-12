@@ -1,5 +1,5 @@
 import styles from "./stats.module.scss";
-import { AiFillCode } from "react-icons/ai";
+import { AiFillCode, AiFillProject } from "react-icons/ai";
 import { MdDevicesOther } from "react-icons/md"
 import { Reveal } from "@/components/utils/Reveal";
 
@@ -10,51 +10,29 @@ export const Stats = () => {
         <div className={styles.statColumn}>
           <h4>
             <AiFillCode size="2.4rem" color="var(--brand)" />
-            <span>Tech Stack & Tools</span>
+            <span>Quick Stats</span>
           </h4>
           <div className={styles.statGrid}>
-            <span className="chip">JavaScript</span>
-            <span className="chip">TypeScript</span>
-            <span className="chip">Python</span>
-            <span className="chip">Flutter</span>
-            <span className="chip">React Native</span>
-            <span className="chip">C++</span>
-            <span className="chip">Rust</span>
-            <span className="chip">HTML</span>
-            <span className="chip">CSS</span>
-            <span className="chip">SCSS</span>
-            <span className="chip">Tailwind</span>
-            <span className="chip">React</span>
-            <span className="chip">NextJs</span>
-            <span className="chip">Redux</span>
-            <span className="chip">NodeJS</span>
-            <span className="chip">Express</span>
-            <span className="chip">MongoDB</span>
-            <span className="chip">Redis</span>
-            <span className="chip">Supabase</span>
-            <span className="chip">Firestore</span>
-            <span className="chip">MySql</span>
-            <span className="chip">Docker</span>
-            <span className="chip">Prisma</span>
-            <span className="chip">kubernetes</span>
+            <span className="chip">3+ Years Coding</span>
+            <span className="chip">Full Stack Developer</span>
+            <span className="chip">MERN Stack Expert</span>
+            <span className="chip">Cloud Enthusiast</span>
+            <span className="chip">AI/ML Learner</span>
           </div>
         </div>
       </Reveal>
       <Reveal>
         <div className={styles.statColumn}>
           <h4>
-            <MdDevicesOther size="2.4rem" color="var(--brand)" />
-            <span>Others</span>
+            <AiFillProject size="2.4rem" color="var(--brand)" />
+            <span>Focus Areas</span>
           </h4>
           <div className={styles.statGrid}>
-            <span className="chip">Linux</span>
-            <span className="chip">Vs Code</span>
-            <span className="chip">Git</span>
-            <span className="chip">Github</span>
-            <span className="chip">Vercel</span>
-            <span className="chip">Netlify</span>
-            <span className="chip">Railway</span>
-            <span className="chip">Postman</span>
+            <span className="chip">Web Development</span>
+            <span className="chip">Mobile Apps</span>
+            <span className="chip">Cloud Solutions</span>
+            <span className="chip">API Development</span>
+            <span className="chip">Prompt Engineering</span>
           </div>
         </div>
       </Reveal>

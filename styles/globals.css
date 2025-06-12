@@ -1,13 +1,16 @@
 :root {
   font-size: 62.5%;
 
-  --background: rgb(17, 17, 17);
-  --bg-opaque: rgb(17, 17, 17, 0.25);
-  --background-light: rgb(35, 35, 35);
+  --background: rgb(15, 23, 42);
+  --bg-opaque: rgba(15, 23, 42, 0.25);
+  --background-light: rgb(30, 41, 59);
   --background-dark: rgb(8, 8, 8);
 
-  --text: rgb(235, 236, 243);
-  --brand: rgb(0, 122, 204);
+  --text: rgb(241, 245, 249);
+  --brand: rgb(99, 102, 241);
+  --brand-light: rgb(129, 140, 248);
+  --accent: rgb(168, 85, 247);
+  --accent-light: rgb(196, 181, 253);
 
   --text-xs: 1.6rem;
   --text-sm: 1.8rem;
@@ -15,6 +18,30 @@
   --text-lg: 3.6rem;
   --text-xl: 5.6rem;
   --text-2xl: 9.6rem;
+  
+  /* Modern shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* GitHub contribution colors */
+  --contribution-level-0: rgba(45, 55, 72, 0.6);
+  --contribution-level-1: rgba(99, 102, 241, 0.3);
+  --contribution-level-2: rgba(99, 102, 241, 0.5);
+  --contribution-level-3: rgba(99, 102, 241, 0.7);
+  --contribution-level-4: rgba(99, 102, 241, 1);
+  
+  /* RGB values for use with rgba() */
+  --brand-rgb: 99, 102, 241;
+  --text-rgb: 241, 245, 249;
+  
+  /* GitHub contribution levels */
+  --contribution-level-0: rgba(45, 55, 72, 0.6);
+  --contribution-level-1: rgba(99, 102, 241, 0.3);
+  --contribution-level-2: rgba(99, 102, 241, 0.5);
+  --contribution-level-3: rgba(99, 102, 241, 0.7);
+  --contribution-level-4: rgba(99, 102, 241, 1);
 }
 
 * {
@@ -35,16 +62,24 @@ body {
   max-width: 100vw;
   scroll-behavior: smooth;
   font-size: var(--text-sm);
+  font-feature-settings: "rlig" 1, "calt" 1;
 }
 
 body {
   color: var(--text);
-  background: var(--background);
+  background: linear-gradient(135deg, rgb(15, 23, 42) 0%, rgb(30, 41, 59) 50%, rgb(15, 23, 42) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--brand-light);
 }
 ::-webkit-scrollbar{
   background-color: var(--background);
@@ -56,25 +91,42 @@ a {
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
 /* Firefox */
 input[type=number] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 .section-wrapper {
   position: relative;
   z-index: 10;
-  max-width: 1150px;
-  margin: auto;
-  padding: 7.2rem 9.6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7.2rem 4rem;
   overflow: hidden;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .section-wrapper {
+    max-width: 900px;
+    padding: 6rem 3rem;
+  }
 }
 
 @media (max-width: 768px) {
   .section-wrapper {
-    padding: 7.2rem 2.4rem;
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-wrapper {
+    padding: 4rem 1.5rem;
   }
 }
 
@@ -83,4 +135,41 @@ input[type=number] {
   background: var(--background-light);
   padding: 0.2rem 0.8rem;
   border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.chip:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Modern utility classes */
+.glass-effect {
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-effect {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }

@@ -113,11 +113,9 @@ export const Hero = () => {
   
   // Mouse parallax effect
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLElement>(null);
   
-  // Remove or comment out these lines in the Hero component
-  /*
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: React.MouseEvent) => {
     if (containerRef.current) {
       const { left, top, width, height } = containerRef.current.getBoundingClientRect();
       const x = (e.clientX - left) / width - 0.5;
@@ -125,85 +123,59 @@ export const Hero = () => {
       setMousePosition({ x, y });
     }
   };
-  */
-  
-  // Update the image container motion div
-  <motion.div 
-    className={styles.imageContainer}
-    whileHover={{ 
-      scale: 1.05,
-      rotateX: 10,
-      rotateY: 10,
-      transition: { duration: 0.3 }
-    }}
-    initial={{ scale: 1, rotateX: 0, rotateY: 0 }}
-  >
-    <Reveal>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-      >
-        <Image 
-          src="/IMG_8178.jpg" 
-          alt="Rudra Sahoo" 
-          width={300} 
-          height={300}
-          className={styles.profileImage}
-        />
-      </motion.div>
-    </Reveal>
-  </motion.div>
   
   // Motion values for smooth animation
   const x = useSpring(useMotionValue(0), { stiffness: 400, damping: 90 });
   const y = useSpring(useMotionValue(0), { stiffness: 400, damping: 90 });
   
   // Transform mouse position to rotation values
-  const rotateX = useTransform(y, [-0.5, 0.5], [10, -10]);
-  const rotateY = useTransform(x, [-0.5, 0.5], [-10, 10]);
+  const rotateX = useTransform(y, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
   
   // Update motion values when mouse position changes
-  if (mousePosition.x !== x.get()) x.set(mousePosition.x);
-  if (mousePosition.y !== y.get()) y.set(mousePosition.y);
+  useEffect(() => {
+    x.set(mousePosition.x);
+    y.set(mousePosition.y);
+  }, [mousePosition.x, mousePosition.y, x, y]);
 
   return (
     <section 
       className={`section-wrapper ${styles.hero}`}
-      ref={containerRef} 
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
     >
       <ParticleBackground />
       <div className={styles.heroContent}>
+        <motion.div 
+          className={styles.imageContainer}
+          style={{
+            rotateX,
+            rotateY,
+            transformStyle: "preserve-3d",
+            perspective: 1000
+          }}
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+        >
+          <Reveal>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+            >
+              <Image 
+                src="/IMG_8178.jpg" 
+                alt="Rudra Sahoo" 
+                width={300} 
+                height={300}
+                className={styles.profileImage}
+                style={{ transform: "translateZ(20px)" }}
+              />
+            </motion.div>
+          </Reveal>
+        </motion.div>
+        
         <div className={styles.copyWrapper}>
-          <motion.div 
-            className={styles.imageContainer}
-            style={{
-              rotateX,
-              rotateY,
-              transformStyle: "preserve-3d",
-              perspective: 1000
-            }}
-            whileHover={{ scale: 1.02 }} // Reduced scale value
-            transition={{ duration: 0.2, ease: "easeOut" }}
-          >
-            <Reveal>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-              >
-                <Image 
-                  src="/IMG_8178.jpg" 
-                  alt="Rudra Sahoo" 
-                  width={300} 
-                  height={300}
-                  className={styles.profileImage}
-                  style={{ transform: "translateZ(20px)" }}
-                />
-              </motion.div>
-            </Reveal>
-          </motion.div>
-          
           <Reveal>
             <motion.h1 
               className={styles.title}
@@ -213,9 +185,9 @@ export const Hero = () => {
             >
               Hey, I&apos;m Rudra<motion.span
                 animate={{ 
-                  color: ["#05c2c9", "#4731b6", "#05c2c9"],
+                  color: ["#6366f1", "#a855f7", "#6366f1"],
                 }}
-                transition={{ duration: 5, repeat: Infinity }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >.</motion.span>
             </motion.h1>
           </Reveal>
@@ -226,7 +198,7 @@ export const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
-              I&apos;m a <span><ReactTypingEffect
+              I&apos;m a <span className={styles.typingWrapper}><ReactTypingEffect
                 text={[
                   "Full Stack Developer.",
                   "Startup Enthusiast.",
@@ -241,7 +213,32 @@ export const Hero = () => {
               /></span>
             </motion.h2>
           </Reveal>
-          {/* Removed Contact Me button section */}
+          
+          <Reveal>
+            <motion.div 
+              className={styles.heroButtons}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8 }}
+            >
+              <motion.button
+                className={styles.primaryButton}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                View My Work
+              </motion.button>
+              <motion.button
+                className={styles.secondaryButton}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                Get In Touch
+              </motion.button>
+            </motion.div>
+          </Reveal>
         </div>
       </div>
       <motion.div 
@@ -249,6 +246,12 @@ export const Hero = () => {
         onClick={scrollToAbout}
         whileHover={{ scale: 1.1, y: -5 }}
         transition={{ duration: 0.3 }}
+        animate={{ y: [0, -10, 0] }}
+        style={{ 
+          animationDuration: "2s",
+          animationIterationCount: "infinite",
+          animationTimingFunction: "ease-in-out"
+        }}
       >
         <BsChevronDown />
         <span>Scroll down</span>

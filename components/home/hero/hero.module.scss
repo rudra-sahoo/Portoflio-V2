@@ -26,8 +26,8 @@
     text-align: center;
     width: 100%;
     
-    > .copyWrapper {
-      margin-top: 5rem; // This will add space only between image and text
+    .copyWrapper {
+      margin-top: 3rem;
     }
   }
 }
@@ -55,19 +55,45 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+  z-index: 2;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: linear-gradient(45deg, var(--brand), var(--accent));
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: -1;
+    animation: float 6s ease-in-out infinite;
+  }
   
   @media (max-width: 900px) {
     margin: 0 auto;
-    margin-bottom: 4rem; // Add space below the image in mobile view
+    margin-bottom: 4rem;
   }
 }
 
 .profileImage {
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-  border: 3px solid var(--brand);
-  display: block; // Removes any extra space
+  box-shadow: 
+    0 0 30px rgba(99, 102, 241, 0.3),
+    0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 4px solid rgba(99, 102, 241, 0.3);
+  display: block;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: var(--brand);
+    box-shadow: 
+      0 0 40px rgba(99, 102, 241, 0.5),
+      0 15px 40px rgba(0, 0, 0, 0.3);
+  }
   
   @media (max-width: 768px) {
     width: 250px;
@@ -164,12 +190,93 @@
   }
 }
 
+.typingWrapper {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.primaryButton, .secondaryButton {
+  padding: 1.2rem 2.4rem;
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    transition: left 0.3s ease;
+    z-index: -1;
+  }
+  
+  &:hover::before {
+    left: 0;
+  }
+}
+
+.primaryButton {
+  background: var(--brand);
+  color: white;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  
+  &::before {
+    background: var(--accent);
+  }
+  
+  &:hover {
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  }
+}
+
+.secondaryButton {
+  background: transparent;
+  color: var(--brand);
+  border: 2px solid var(--brand);
+  
+  &::before {
+    background: var(--brand);
+  }
+  
+  &:hover {
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+  }
+}
+
 .particleCanvas {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
   pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
 }

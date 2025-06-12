@@ -1,3 +1,36 @@
+.aboutContainer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 2rem;
+  
+  @media (max-width: 768px) {
+    padding: 0 1.5rem;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 0 1rem;
+  }
+}
+
+.aboutContent {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  
+  @media (max-width: 1200px) {
+    max-width: 800px;
+  }
+  
+  @media (max-width: 900px) {
+    max-width: 700px;
+  }
+  
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
 .about {
   display: grid;
   grid-template-columns: 1fr 300px;
@@ -9,17 +42,47 @@
 }
 
 .aboutText {
-  margin-bottom: 2.4rem;
-  font-weight: 200;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  line-height: 1.8;
+  font-size: var(--text-sm);
+  text-align: justify;
+  color: rgba(var(--text-rgb), 0.9);
+  
+  @media (max-width: 768px) {
+    text-align: left;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
 
   span{
-    background: var(--background-light);
-    padding: 1rem;
-    border-radius: 0.4rem;
+    background: linear-gradient(135deg, var(--brand), var(--accent));
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
     font-size: var(--text-md);
     font-weight: bold;
-    margin-right: 0.6rem;
+    margin-right: 0.8rem;
     float: left;
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    
+    @media (max-width: 768px) {
+      padding: 0.8rem 1rem;
+      font-size: var(--text-sm);
+      margin-right: 0.6rem;
+    }
+    
+    @media (max-width: 480px) {
+      padding: 0.6rem 0.8rem;
+      font-size: var(--text-xs);
+      margin-right: 0.5rem;
+    }
   }
 }
 
@@ -169,10 +232,32 @@
     transition: all 0.3s ease;
     
     &:hover {
-      background: var(--brand);
-      color: white;
       transform: translateY(-5px);
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    // LinkedIn specific styling
+    &:nth-child(1):hover {
+      background: #0077b5;
+      color: white;
+    }
+    
+    // GitHub specific styling
+    &:nth-child(2):hover {
+      background: #333;
+      color: white;
+    }
+    
+    // Instagram specific styling
+    &:nth-child(3):hover {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: white;
+    }
+    
+    // Email specific styling
+    &:nth-child(4):hover {
+      background: var(--brand);
+      color: white;
     }
   }
 }

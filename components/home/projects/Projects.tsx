@@ -78,11 +78,13 @@ const ProjectsHeading = () => {
 export const Projects = () => {
   const [projects, setProjects] = useState<ProjectProps[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('https://api.github.com/users/rudra-sahoo/repos?sort=updated&per_page=10', {
+        setError(null);
+        const response = await fetch('https://api.github.com/users/rudra-sah00/repos?sort=updated&per_page=10', {
           headers: {
             'Accept': 'application/vnd.github.v3+json', 
           }
@@ -95,7 +97,7 @@ export const Projects = () => {
         const repos: GitHubProject[] = await response.json();
         
         const transformedProjects = repos
-          .filter(repo => !repo.name.includes('.github.io') && repo.name !== 'rudra-sahoo')
+          .filter(repo => !repo.name.includes('.github.io') && repo.name !== 'rudra-sah00')
           .map(repo => ({
             title: repo.name.replace(/-/g, ' ').replace(/_/g, ' '),
             code: repo.html_url,
@@ -134,7 +136,50 @@ export const Projects = () => {
         setProjects(transformedProjects.slice(0, 6));
       } catch (error) {
         console.error('Error fetching projects:', error);
-        setProjects([]); 
+        // Fallback projects in case API fails
+        const fallbackProjects: ProjectProps[] = [
+          {
+            title: 'DuckBuck',
+            code: 'https://github.com/rudra-sah00/duckbuck',
+            projectLink: 'https://duckbuck.app',
+            tech: ['React', 'Node.js', 'WebRTC', 'TypeScript'],
+            description: 'An innovative walkie-talkie over the internet platform with real-time audio communication',
+            language: 'TypeScript',
+            stars: 0,
+            forks: 0,
+            issues: 0,
+            updatedAt: new Date().toISOString(),
+            modalContent: (
+              <div>
+                <p>An innovative walkie-talkie over the internet platform with real-time audio communication</p>
+                <p>Primary language: <strong>TypeScript</strong></p>
+                <p>Status: <strong>In Development</strong></p>
+                <p>Check out the project at <a href="https://duckbuck.app" target="_blank" rel="noopener noreferrer">duckbuck.app</a></p>
+              </div>
+            ),
+          },
+          {
+            title: 'Portfolio V2',
+            code: 'https://github.com/rudra-sah00/portfolio-v2',
+            projectLink: '',
+            tech: ['Next.js', 'TypeScript', 'SCSS', 'Framer Motion'],
+            description: 'Modern portfolio website built with Next.js and enhanced animations',
+            language: 'TypeScript',
+            stars: 0,
+            forks: 0,
+            issues: 0,
+            updatedAt: new Date().toISOString(),
+            modalContent: (
+              <div>
+                <p>Modern portfolio website built with Next.js and enhanced animations</p>
+                <p>Primary language: <strong>TypeScript</strong></p>
+                <p>Features modern design with glass morphism effects and smooth animations</p>
+              </div>
+            ),
+          }
+        ];
+        setProjects(fallbackProjects);
+        setError('Unable to load projects from GitHub. Showing featured projects.'); 
       } finally {
         setLoading(false);
       }
@@ -162,6 +207,12 @@ export const Projects = () => {
   return (
     <section className="section-wrapper" id="projects">
       <ProjectsHeading />
+
+      {error && (
+        <div className={styles.errorMessage}>
+          <p>{error}</p>
+        </div>
+      )}
 
       {loading ? (
         <div className={styles.loadingContainer}>
