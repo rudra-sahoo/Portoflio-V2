@@ -17,7 +17,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer ref={ref} className="relative bg-midnight mt-0">
+    <footer ref={ref} className="relative mt-0" style={{ backgroundColor: 'var(--gray-800)' }}>
       {/* Get in Touch Section - Centered */}
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="flex justify-center">
